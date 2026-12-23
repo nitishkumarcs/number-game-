@@ -1,0 +1,121 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+    min-height: 100vh;
+    padding: 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 20px;
+    text-align: center;
+    background: #192638;
+    border-radius: 16px;
+}
+
+h1 {
+    font-size: clamp(22px, 5vw, 32px);
+    color: #00e5ff;
+    margin-bottom: 25px;
+}
+
+.info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.info h3 {
+    font-size: clamp(12px, 3vw, 17px);
+    background: #263449;
+    padding: 12px 4px;
+    border-radius: 8px;
+}
+
+.info span {
+    color: #00ff99;
+}
+
+.game {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+}
+
+.number {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #30445d;
+    border-radius: 7px;
+    font-size: clamp(10px, 2.5vw, 17px);
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.number:active {
+    transform: scale(0.92);
+}
+
+.number.done {
+    background: #168b57;
+    color: white;
+    pointer-events: none;
+}
+
+button {
+    width: 100%;
+    max-width: 250px;
+    padding: 14px;
+    margin-top: 22px;
+    background: #00cba9;
+    color: #101827;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+#message {
+    font-size: 18px;
+    margin-top: 18px;
+    color: #00ff99;
+    min-height: 22px;
+}
+
+@media (max-width: 480px) {
+    body { padding: 8px; }
+    .container {
+        margin: 10px auto;
+        padding: 12px 8px;
+    }
+    h1 { margin-bottom: 18px; }
+    .game { gap: 3px; }
+    .number {
+        border-radius: 5px;
+        font-size: 11px;
+    }
+    .info h3 { padding: 10px 2px; }
+}
+
+@media (max-width: 350px) {
+    .game { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .number { font-size: 12px; }
+}
